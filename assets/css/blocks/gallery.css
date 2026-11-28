@@ -26,4 +26,14 @@
     .gallery-card:hover img {
         transform: scale(1.05);
     }
+
+    /* GLightbox caption panel has a fixed white background; pin its text
+       color so it stays readable when the site theme is dark. */
+    .glightbox-container .gslide-description {
+        color: var(--color-dark);
+    }
+
+    .glightbox-container .gslide-desc {
+        color: inherit;
+    }
 }
