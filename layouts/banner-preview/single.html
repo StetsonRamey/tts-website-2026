@@ -1,0 +1,10 @@
+{{ define "main" }}
+<main id="main-content">
+  {{- range slice (dict "s" "note" "n" "A · Quiet note line") (dict "s" "pill" "n" "B · Highlighted pill") (dict "s" "ribbon" "n" "C · Full-width ribbon") }}
+  <section class="region">
+    <div class="wrapper"><h2>{{ .n }}</h2></div>
+    {{ partial "fix-banner.html" (dict "variant" "flicker" "deadline" "Last day to submit fixes:" "deadlineDate" "12/23" "deadlineStyle" .s) }}
+  </section>
+  {{- end }}
+</main>
+{{ end }}

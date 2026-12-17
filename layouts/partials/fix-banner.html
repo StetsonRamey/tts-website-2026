@@ -4,6 +4,7 @@
   Usage:
     {{ partial "fix-banner.html" (dict "variant" "classic") }}
 
+  Optional deadline line (flicker only): pass deadline, deadlineDate, deadlineStyle (note | pill | ribbon).
   Variants: classic | slim | twinkle (animated) | flicker (animated)
   Site-wide variant + excluded sections are set in hugo.toml [params.fixBanner].
 */}}
@@ -50,5 +51,10 @@
     <p class="fix-banner__text">Bulb acting up? Tell us and we'll be out to fix it.</p>
     <a class="fix-banner__button" href="{{ $url }}">Create a Fix Request</a>
   </div>
+  {{- with .deadline }}
+  <div class="fix-banner__deadline fix-banner__deadline--{{ $.deadlineStyle | default "note" }}">
+    <p>{{ . }} <strong>{{ $.deadlineDate }}</strong></p>
+  </div>
+  {{- end }}
   {{- end }}
 </aside>

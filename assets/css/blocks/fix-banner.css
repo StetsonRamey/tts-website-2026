@@ -210,6 +210,59 @@
         66%, 71% { filter: drop-shadow(0 0 4px rgba(248, 220, 120, 0.6)); }
     }
 
+    /* ── Deadline line (second line under the flicker banner) ── */
+    .fix-banner__deadline {
+        display: flex;
+        justify-content: center;
+        padding-inline: var(--gutter);
+        text-align: center;
+    }
+
+    .fix-banner__deadline p {
+        margin: 0;
+        font-size: var(--step--1);
+    }
+
+    .fix-banner__deadline strong {
+        color: #f8dc78;
+    }
+
+    /* A: quiet note, tucked under the main line */
+    .fix-banner__deadline--note {
+        margin-block-start: calc(-1 * var(--space-3xs));
+        padding-block-end: var(--space-xs);
+        color: var(--color-on-dark-muted);
+    }
+
+    /* B: outlined pill */
+    .fix-banner__deadline--pill {
+        margin-block-start: calc(-1 * var(--space-3xs));
+        padding-block-end: var(--space-xs);
+    }
+
+    .fix-banner__deadline--pill p {
+        padding: 0.2rem 0.9rem;
+        border: 1px solid #f8dc78;
+        border-radius: 999px;
+        background: rgba(248, 220, 120, 0.1);
+        font-weight: 600;
+    }
+
+    /* C: full-width ribbon */
+    .fix-banner__deadline--ribbon {
+        padding-block: var(--space-3xs);
+        background: #f8dc78;
+        color: var(--color-dark);
+    }
+
+    .fix-banner__deadline--ribbon p {
+        font-weight: 600;
+    }
+
+    .fix-banner__deadline--ribbon strong {
+        color: inherit;
+    }
+
     @media (prefers-reduced-motion: reduce) {
         .fix-banner__bulb,
         .fix-banner__glass,
