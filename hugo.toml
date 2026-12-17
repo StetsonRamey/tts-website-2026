@@ -56,6 +56,9 @@ enableRobotsTXT = true
   [params.fixBanner]
     # classic | slim | twinkle | flicker  (see layouts/partials/fix-banner.html)
     variant = 'flicker'
+    # Optional ribbon under the banner (flicker variant). Remove `deadline` to hide it.
+    deadline = 'Last day to submit fixes:'
+    deadlineDate = '12/23'
     # Pages that do NOT show the banner (matched against .RelPermalink)
     excludePaths = ['/about/', '/contact/', '/create-fix-request/', '/free-estimate/', '/thank-you/', '/payment-success/', '/review/', '/jobs/']
 
