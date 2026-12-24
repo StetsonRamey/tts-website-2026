@@ -272,3 +272,12 @@
         .fix-banner__button { transition: none; }
     }
 }
+
+/* Holiday close greeting */
+.fix-banner__tree { display: inline-flex; flex: none; }
+.fix-banner__greeting { font-size: 1.35em; font-weight: 700; }
+.fix-banner__tree circle { animation: fix-tree 1.8s ease-in-out infinite; }
+.fix-banner__tree circle:nth-of-type(2n) { animation-delay: -.6s; }
+.fix-banner__tree circle:nth-of-type(3n) { animation-delay: -1.2s; }
+@keyframes fix-tree { 50% { opacity: .25; } }
+@media (prefers-reduced-motion: reduce) { .fix-banner__tree circle { animation: none; } }
