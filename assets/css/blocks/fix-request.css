@@ -235,3 +235,16 @@
         }
     }
 }
+
+/* Holiday close */
+.fix-form__fieldset { border: 0; padding: 0; margin: 0; min-inline-size: 0; }
+.fix-form__fieldset:disabled { opacity: .45; pointer-events: none; }
+.fix-closed { --wrapper-max: 40rem; margin-block: 1.5rem; }
+.fix-closed__card { background: #fff; color: #1a1a2e; border: 2px solid #c8102e; border-radius: 14px; padding: 1.5rem; text-align: center; box-shadow: 0 6px 24px rgb(0 0 0 / .12); }
+.fix-closed__icon { font-size: 2rem; line-height: 1; }
+.fix-closed__card h2 { margin: .5rem 0; font-size: 1.5rem; color: #1a1a2e; }
+.fix-closed__card p { margin: 0 auto 1.1rem; }
+.fix-closed__card .fix-closed__actions { display: flex; flex-wrap: wrap; gap: .75rem; justify-content: center; margin: 0; }
+.fix-closed__actions a { font-weight: 700; border-radius: 8px; text-decoration: none; }
+.fix-closed__actions .fix-closed__call { background: #c8102e; color: #fff; padding: .7rem 1.2rem; }
+.fix-closed__actions .fix-closed__text { border: 2px solid #c8102e; color: #c8102e; padding: .6rem 1.2rem; }

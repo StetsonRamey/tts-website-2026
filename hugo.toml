@@ -53,6 +53,11 @@ enableRobotsTXT = true
   # Note: /free-estimate/ (ads lander) is a separate form and is not affected.
   contactFormClosed = true
 
+  # Holiday close. When true: /create-fix-request/ shows the "closed for the holidays" card with the form
+  # disabled, POST /fix-request is rejected, and the site banner just says Merry Christmas.
+  # To reopen: set false, then `make build`.
+  fixFormClosed = true
+
   [params.fixBanner]
     # classic | slim | twinkle | flicker  (see layouts/partials/fix-banner.html)
     variant = 'flicker'

@@ -1,5 +1,18 @@
 {{ define "main" }}
 <main id="main-content">
+    {{ if site.Params.fixFormClosed }}
+    <div class="wrapper fix-closed" data-fix-closed role="status">
+        <div class="fix-closed__card">
+            <div class="fix-closed__icon" aria-hidden="true">&#127876;</div>
+            <h2>Fix requests are closed for the holidays</h2>
+            <p>We&rsquo;ve closed fixes so we can spend the holidays with our family. If you have an emergency, please call or text us.</p>
+            <p class="fix-closed__actions">
+                <a class="fix-closed__call" href="tel:816-281-7032">Call 816-281-7032</a>
+                <a class="fix-closed__text" href="sms:844-600-1675">Text 844-600-1675</a>
+            </p>
+        </div>
+    </div>
+    {{ end }}
     {{ partial "breadcrumbs.html" . }} {{/* ── Hero ── */}}
     <section class="hero region bg-light" aria-label="Fix request">
         <div class="wrapper text-center flow">
@@ -22,6 +35,7 @@
                 method="POST"
                 enctype="multipart/form-data"
                 novalidate>
+                <fieldset class="fix-form__fieldset flow"{{ if site.Params.fixFormClosed }} disabled{{ end }}>
                 <div class="contact-form__field">
                     <label for="fix-name">Full Name</label>
                     <input
@@ -109,6 +123,7 @@
                 </div>
                 <p class="contact-form__submission-error" id="fix-error" role="alert" hidden></p>
                 <button type="submit" class="button contact-form__submit">Send Fix Request</button>
+                </fieldset>
             </form>
 
             <div class="fix-success flow" id="fix-received" tabindex="-1">

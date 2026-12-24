@@ -10,6 +10,22 @@
 */}}
 {{- $variant := .variant | default "classic" -}}
 {{- $url := "/create-fix-request/" -}}
+{{- if site.Params.fixFormClosed }}
+<aside class="fix-banner fix-banner--flicker" aria-label="Holiday greeting">
+  <div class="fix-banner__inner wrapper">
+    <span class="fix-banner__tree" aria-hidden="true">
+      <svg viewBox="0 0 40 48" width="38" height="46" focusable="false">
+        <rect x="17" y="39" width="6" height="7" rx="1" fill="#8a5a36"/>
+        <path fill="#2e9e5b" d="M20 8 30 21h-5l9 11h-6l8 9H4l8-9H6l9-11h-5z"/>
+        <path fill="#f8dc78" d="m20 1 1.8 3.8 4.2.5-3.1 2.9.8 4.1L20 10.2l-3.7 2.1.8-4.1L14 5.3l4.2-.5z"/>
+        <circle cx="18" cy="17" r="2" fill="#f066a1"/><circle cx="23" cy="24" r="2" fill="#f8dc78"/><circle cx="15" cy="28" r="2" fill="#c9f2ec"/>
+        <circle cx="26" cy="33" r="2" fill="#ff4d4d"/><circle cx="19" cy="36" r="2" fill="#fff"/><circle cx="11" cy="38" r="2" fill="#f8dc78"/>
+      </svg>
+    </span>
+    <p class="fix-banner__text fix-banner__greeting">Merry Christmas</p>
+  </div>
+</aside>
+{{- else }}
 <aside class="fix-banner fix-banner--{{ $variant }}" aria-label="Need a repair?">
   {{- if eq $variant "classic" }}
   <div class="fix-banner__inner wrapper">
@@ -58,3 +74,4 @@
   {{- end }}
   {{- end }}
 </aside>
+{{- end }}

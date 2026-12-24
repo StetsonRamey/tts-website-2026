@@ -65,6 +65,13 @@ var fixDigitsRe = regexp.MustCompile(`\D`)
 // get JSON; plain form posts are redirected to the page's success anchor.
 //
 // clientIP and countryFor are supplied by server.go (shared with /contact).
+// fixFormClosed reports whether the built site has the holiday-close card
+// (params.fixFormClosed in hugo.toml), so one switch closes page and endpoint.
+func fixFormClosed() bool {
+	page, err := os.ReadFile("public/create-fix-request/index.html")
+	return err == nil && bytes.Contains(page, []byte("data-fix-closed"))
+}
+
 func FixRequestHandler(cfg *Config, clientIP func(*http.Request) string, countryFor func(ip string) (string, error)) http.HandlerFunc {
 	limiter := &fixLimiter{hits: map[string][]time.Time{}}
 	return func(w http.ResponseWriter, r *http.Request) {
@@ -81,6 +88,11 @@ func FixRequestHandler(cfg *Config, clientIP func(*http.Request) string, country
 				return
 			}
 			http.Error(w, msg, status)
+		}
+
+		if fixFormClosed() {
+			fail(http.StatusServiceUnavailable, "Fix requests are closed for the holidays. For an emergency, call 816-281-7032 or text 844-600-1675.")
+			return
 		}
 
 		r.Body = http.MaxBytesReader(w, r.Body, fixMaxBodyBytes)

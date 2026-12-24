@@ -457,3 +457,9 @@ Live operational status belongs in deployment tickets or the VM's runbook, not a
 - Gmail sender/account configuration (`GMAIL_USER`, `GMAIL_SEND_AS`, and app password).
 - CompanyCam proxy/direct credentials as applicable.
 - DNS and any external payment hostname configuration.
+
+## Holiday close (fix requests)
+
+`params.fixFormClosed = true` in `hugo.toml` shows a "closed for the holidays" card on `/create-fix-request/` with the form disabled,
+turns the site banner into "Merry Christmas", and makes `POST /fix-request` return 503 (the handler looks for `data-fix-closed` in the built page).
+Reopen: set it to `false` and run `make build`.
